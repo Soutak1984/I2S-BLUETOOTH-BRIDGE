@@ -1,0 +1,20 @@
+# ESP32 TWS Bridge
+# The IDE "Sketch too big" check uses upload.maximum_size from this package.
+# It does not read the sketch partitions.csv. ESP32 Dev Module's base limit
+# is 1310720 bytes (1.2 MB). This sketch is about 1.7 MB and needs 3 MB.
+#
+# Copy this file next to boards.txt in the installed esp32 core, then restart
+# the Arduino IDE:
+#   %LOCALAPPDATA%\Arduino15\packages\esp32\hardware\esp32\<version>\boards.local.txt
+# A newer esp32 package is a new folder and will not include this file.
+#
+# Default, Minimal, and Default-FFAT do not set their own size, so they keep
+# the 1.2 MB cap unless it is set here. Other partition schemes that set a
+# size of their own still win. Other sketches keep their own partition table.
+# A program larger than that table can pass this check and still fail to boot.
+
+esp32.upload.maximum_size=3145728
+esp32.build.partitions=huge_app
+esp32.menu.PartitionScheme.default.upload.maximum_size=3145728
+esp32.menu.PartitionScheme.defaultffat.upload.maximum_size=3145728
+esp32.menu.PartitionScheme.minimal.upload.maximum_size=3145728
